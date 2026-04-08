@@ -3,3 +3,6 @@ Library/
 ProjectSettings/
 obj/
 Logs/
+Temp/
+Assets/.VSCodeCounter/
+.idea/

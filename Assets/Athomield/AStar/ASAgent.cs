@@ -3,53 +3,133 @@ using Unity.Mathematics;
 
 namespace Athomield.AStar
 {
-    public struct ASAgent : IComponentData //Basic Agent
+    /// <summary>
+    /// 代理（Agent）核心组件，存储寻路代理的基本属性
+    /// 挂载此组件的 Entity 会被寻路系统识别为可移动的角色
+    /// </summary>
+    public struct ASAgent : IComponentData
     {
-        public float MaxSpeed;  //Speed of agent when moving
-        public float Radius; //Radius of Agent
-        public float Height; //Height of Agent
-        public float TurnSpeed; //Turn speed when moving
+        /// <summary>移动速度（单位/秒）</summary>
+        public float MaxSpeed;
 
-        public float NextTargetTouchDistance; //When moving from point to point in the path, this is the min distance that the agent will find enough to consider point reached (best value tends to be Grid.NodeSize but can vary, setting this value to a negative value will automatically use Grid.NodeSize)
+        /// <summary>
+        /// 代理的物理半径，用于：
+        /// 1. 判断是否到达路径点
+        /// 2. RVO 避障碰撞半径计算
+        /// </summary>
+        public float Radius;
 
-        public bool IgnoreAvoidanceWhenDestReached; //Stop being condidered as an avoidance agent if destination is reached, even if ASAvoidanceAgent is still attached.
+        /// <summary>代理的高度，用于确定 Y 轴悬浮高度（Position.y = Height / 2）</summary>
+        public float Height;
 
-        public float StoppingDistance; //Distance from target point to consider it reached 
-        public float3 CurrentVelocity; //Current Agent Velocity
+        /// <summary>转向速度（度/秒），控制旋转朝向目标的平滑程度</summary>
+        public float TurnSpeed;
+
+        /// <summary>
+        /// 路径点切换距离阈值：代理距离当前路径点小于此值时，切换到下一个点。
+        /// 推荐设置为 Grid.NodeSize，设为负值则自动使用 Grid.NodeSize
+        /// </summary>
+        public float NextTargetTouchDistance;
+
+        /// <summary>
+        /// 是否在到达目的地后忽略避障。
+        /// 设为 true 时，其他代理不会因本代理停止而绕开它（减少运算开销）
+        /// </summary>
+        public bool IgnoreAvoidanceWhenDestReached;
+
+        /// <summary>停止距离：代理距最终目的地小于此值时，视为到达目标</summary>
+        public float StoppingDistance;
+
+        /// <summary>当前速度向量（由系统每帧更新，记录实际移动方向和大小）</summary>
+        public float3 CurrentVelocity;
     }
 
-    public struct ASPathFollower : IComponentData //Path following data
+    /// <summary>
+    /// 路径跟随组件，记录代理沿路径移动的状态。
+    /// 与 ASPathBufferComponent 配合使用，追踪当前目标路径点索引
+    /// </summary>
+    public struct ASPathFollower : IComponentData
     {
-        public bool PathAvailable; //Is path available ?
-        public int TargetIndex; //Point index in ASPathBufferComponent that is being persued
-        public bool DestinationReached; //Is destination reached ?
+        /// <summary>是否有可用路径（路径规划成功后由系统置为 true）</summary>
+        public bool PathAvailable;
+
+        /// <summary>当前追踪的路径点索引（在 ASPathBufferComponent 中的位置）</summary>
+        public int TargetIndex;
+
+        /// <summary>是否已到达最终目的地</summary>
+        public bool DestinationReached;
     }
 
-    public struct ASPathfindingRequester : IComponentData //Requests paths from the pathfindind system
+    /// <summary>
+    /// 寻路请求组件，代理通过此组件向寻路系统提交请求。
+    /// 将 RequestGiven 置为 false 即可触发新的寻路请求
+    /// </summary>
+    public struct ASPathfindingRequester : IComponentData
     {
-        public float3 Destination; //Destination point
-        public bool RequestGiven; //Is path given to the requester system ? Set this to false to request new path
-        public Entity RequestEntity; //Request entity being managed by the pathfindider (don't set this, it will be set by the requester system)
+        /// <summary>目标世界坐标</summary>
+        public float3 Destination;
+
+        /// <summary>
+        /// 请求是否已提交。
+        /// false = 待处理的新请求，系统处理后置为 true
+        /// </summary>
+        public bool RequestGiven;
+
+        /// <summary>
+        /// 对应的寻路操作 Entity（由 PathfindingRequestSystem 自动创建和管理）。
+        /// 不要手动设置此值
+        /// </summary>
+        public Entity RequestEntity;
     }
 
-    public struct ASConstantTargetFollower : IComponentData //Attach this for contant following of a target entity
+    /// <summary>
+    /// 持续跟随目标组件。挂载此组件后，代理会持续追踪目标 Entity 的位置并重新寻路。
+    /// 目标 Entity 必须拥有 LocalTransform 组件
+    /// </summary>
+    public struct ASConstantTargetFollower : IComponentData
     {
-        public Entity Target; //Target entity to be followed (!!! Has to have a LocalTransform)
-        public bool RecalculateOnStationary; //Recalucate even if target does not move (Not recommended to set this to true, unless environment is changing constantly)
-        public float3 TargetLastPosition; //This position keeps track to know whether or not the target moved
+        /// <summary>追踪的目标 Entity（必须有 LocalTransform 组件）</summary>
+        public Entity Target;
+
+        /// <summary>
+        /// 是否在目标静止时也重新寻路。
+        /// 不推荐设为 true，除非场景地形频繁变化（性能开销大）
+        /// </summary>
+        public bool RecalculateOnStationary;
+
+        /// <summary>目标上一帧的位置，用于判断目标是否移动（避免不必要的重新寻路）</summary>
+        public float3 TargetLastPosition;
     }
 
-    public struct ASAvoidanceAgent : IComponentData //Avoidance agent, attach this to agent or it will be ignored by avoidance
+    /// <summary>
+    /// RVO（互惠速度障碍）避障组件。
+    /// 挂载此组件后，代理会参与多代理碰撞避免计算（ORCA 算法）。
+    /// 不挂载则代理不参与避障，也不被其他代理避让
+    /// </summary>
+    public struct ASAvoidanceAgent : IComponentData
     {
-        public float TimeHorizon; //How far in the future to predict collision (standard value is 2)
+        /// <summary>
+        /// 时间窗口（秒）：预测未来多长时间内的碰撞。
+        /// 值越大，代理越早开始规避；推荐值为 2
+        /// </summary>
+        public float TimeHorizon;
     }
 
-    [InternalBufferCapacity(0)] //Store all agents in heap
-    public struct ASAgentNeighboursBufferComponent : IBufferElementData //The neighbours that will be taken into account by avoidance, must be attached to agent along an ASAvoidanceAgent, but not set as it will be set automatically
+    /// <summary>
+    /// 邻居代理缓冲组件，存储 RVO 避障计算时需要考虑的邻居代理列表。
+    /// 由 AgentMovementSystem 通过 KNN 算法自动填充，无需手动设置。
+    /// InternalBufferCapacity(0) 表示数据存储在堆内存中（不限制大小）
+    /// </summary>
+    [InternalBufferCapacity(0)]
+    public struct ASAgentNeighboursBufferComponent : IBufferElementData
     {
-        public Entity Agent; //Neighbour Agent
+        /// <summary>邻居代理的 Entity 引用</summary>
+        public Entity Agent;
     }
 
+    /// <summary>
+    /// 测试用球体标记组件（用于 Demo 场景中的目标球体识别）
+    /// </summary>
     public struct ASTestSphere : IComponentData
     {
 

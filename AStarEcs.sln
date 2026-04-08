@@ -3,8 +3,6 @@ Microsoft Visual Studio Solution File, Format Version 11.00
 # Visual Studio 2010
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{75403c45-be7d-2ce2-e1a6-70808d7460b0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KNN", "KNN.csproj", "{ecfb51fb-06ed-ffc3-e1ed-b8e44a85925f}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{87d2cc44-15bc-7213-5770-4f24be7b86a8}"
 EndProject
 Global
@@ -14,8 +12,6 @@ Global
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{75403c45-be7d-2ce2-e1a6-70808d7460b0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{75403c45-be7d-2ce2-e1a6-70808d7460b0}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{ecfb51fb-06ed-ffc3-e1ed-b8e44a85925f}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{ecfb51fb-06ed-ffc3-e1ed-b8e44a85925f}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{87d2cc44-15bc-7213-5770-4f24be7b86a8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{87d2cc44-15bc-7213-5770-4f24be7b86a8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
