@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python e:/project/kecheng5/AStarEcs/fix_diagram.py)"
+    ]
+  }
+}
