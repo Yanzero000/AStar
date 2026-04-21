@@ -152,13 +152,33 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3928483633273629320, guid: a99545259c068f64a8590a2916243a79,
         type: 3}
+      propertyPath: AvoidanceNeighbours
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3928483633273629320, guid: a99545259c068f64a8590a2916243a79,
+        type: 3}
       propertyPath: PenaltyNodes.m_Bits
       value: 512
       objectReference: {fileID: 0}
     - target: {fileID: 3928483633273629320, guid: a99545259c068f64a8590a2916243a79,
         type: 3}
+      propertyPath: DifferentIslandsPolicy
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3928483633273629320, guid: a99545259c068f64a8590a2916243a79,
+        type: 3}
       propertyPath: InaccessibleNodes.m_Bits
       value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: 3928483633273629320, guid: a99545259c068f64a8590a2916243a79,
+        type: 3}
+      propertyPath: MaxPathfindingOpsPerFrame
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3928483633273629320, guid: a99545259c068f64a8590a2916243a79,
+        type: 3}
+      propertyPath: RecalcPathsAfterGridRefresh
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8139563499055481986, guid: a99545259c068f64a8590a2916243a79,
         type: 3}
