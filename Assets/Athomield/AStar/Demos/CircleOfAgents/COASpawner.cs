@@ -31,8 +31,6 @@ namespace Athomield.AStar.Demos
         {
             public override void Bake(COASpawner authoring)
             {
-                // WorldSpace：Spawner 自身不需要跟随父节点变换
-                var entity = GetEntity(TransformUsageFlags.WorldSpace);
                 // Dynamic：代理在运行时会移动，需要动态 Transform
                 var agentEntity = GetEntity(authoring.mAgentPrefab, TransformUsageFlags.Dynamic);
 
@@ -40,7 +38,8 @@ namespace Athomield.AStar.Demos
                 {
                     Value = agentEntity,
                 };
-
+                // WorldSpace：Spawner 自身不需要跟随父节点变换
+                var entity = GetEntity(TransformUsageFlags.WorldSpace);
                 AddComponent(entity, prefCom);
             }
         }

@@ -17,6 +17,9 @@ namespace Athomield.AStar.Demos
     /// 游戏启动后仅执行一次：将代理按同心圆排列生成在场景中，
     /// 每个代理的目标点设置为圆心对面方向，形成对穿效果以测试大规模避障。
     /// </summary>
+    //RequireMatchingQueriesForUpdate 是一个应用于 SystemBase 或 ISystem 的特性（Attribute）。
+    //它的核心作用是进行性能优化：如果该系统管理的所有查询（EntityQuery）都找不到任何匹配的实体，
+    //就自动跳过该系统的 OnUpdate 方法，不执行这一帧的更新逻辑
     [RequireMatchingQueriesForUpdate]
     partial struct COASpawnerSystem : ISystem
     {
@@ -26,17 +29,6 @@ namespace Athomield.AStar.Demos
         //[BurstCompile]
         public void OnUpdate(ref SystemState state)
         {
-            /*foreach (var (agent, pathFollower, agentAvoidance, agentEntity) in SystemAPI.Query<RefRW<ASAgent>, RefRW<ASPathFollower>, RefRW<ASAvoidanceAgent>>().WithEntityAccess())
-            {
-                if (pathFollower.ValueRO.DestinationReached)
-                {
-                    ecb.RemoveComponent<ASPathBufferComponent>(agentEntity);
-                    ecb.RemoveComponent<ASAvoidanceAgent>(agentEntity);
-
-                    Debug.LogError("rEMOVD");
-                }
-            }*/
-
             if (hasSpawned)
             {
                 return;
@@ -71,10 +63,10 @@ namespace Athomield.AStar.Demos
             NativeArray<int> distances = new NativeArray<int>(4, Allocator.Temp);
             NativeArray<int> numbers = new NativeArray<int>(4, Allocator.Temp);
 
-            distances[0] = 25;  numbers[0] = 105;
-            distances[1] = 26;  numbers[1] = 105;
-            distances[2] = 27;  numbers[2] = 105;
-            distances[3] = 28;  numbers[3] = 105;
+            distances[0] = 25;  numbers[0] = 75;
+            distances[1] = 26;  numbers[1] = 80;
+            distances[2] = 27;  numbers[2] = 85;
+            distances[3] = 28;  numbers[3] = 90;
 
             for (int j = 0; j < distances.Length; j++)
             {
