@@ -15,6 +15,9 @@ Assets/SceneDependencyCache/
 output/
 Assets/.VSCodeCounter/
 
+# 本地文档（不上传仓库）
+Docs/
+
 # 系统文件
 .DS_Store
 Thumbs.db
