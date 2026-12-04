@@ -233,39 +233,20 @@ namespace Athomield.AStar
                     GroupIndex = 0
                 };
 
-                bool obsAhead = false;
+              
+                // 无障碍：更新位置
+                agentTransform.ValueRW.Position += agent.ValueRW.CurrentVelocity * SystemAPI.Time.DeltaTime;
 
-                for (int i = 0; i < 1; i++)
+                // 平滑旋转朝向移动方向
+                quaternion destRot = quaternion.LookRotationSafe(destinationDir, agentTransform.ValueRO.Up());
+                float ang = math.angle(destRot, agentTransform.ValueRW.Rotation);
+
+                if (math.abs(ang) > 0.01f)
                 {
-                    float3 offset = agentTransform.ValueRW.Right() * (agent.ValueRO.Radius * 0.00f);
-                    float3 currentOffset = -offset + (i * offset);
-
-                    // 从代理底部向前方发射射线，检测是否有障碍物
-                    obsAhead = physicsWorld.CastRay(new RaycastInput()
-                    {
-                        Start = agentTransform.ValueRO.Position - (agentTransform.ValueRO.Up() * agent.ValueRO.Height) + currentOffset,
-                        End = agentTransform.ValueRO.Position - (agentTransform.ValueRO.Up() * agent.ValueRO.Height) + (destinationDir * agent.ValueRO.Radius) + currentOffset,
-                        Filter = collFilter
-                    });
-
-                    if (obsAhead) break;
+                    float angStep = math.min(ang, math.radians(SystemAPI.Time.DeltaTime * agent.ValueRO.TurnSpeed));
+                    agentTransform.ValueRW.Rotation = math.slerp(agentTransform.ValueRW.Rotation, destRot, angStep / ang);
                 }
-
-                if (!obsAhead)
-                {
-                    // 无障碍：更新位置
-                    agentTransform.ValueRW.Position += agent.ValueRW.CurrentVelocity * SystemAPI.Time.DeltaTime;
-
-                    // 平滑旋转朝向移动方向
-                    quaternion destRot = quaternion.LookRotationSafe(destinationDir, agentTransform.ValueRO.Up());
-                    float ang = math.angle(destRot, agentTransform.ValueRW.Rotation);
-
-                    if (math.abs(ang) > 0.01f)
-                    {
-                        float angStep = math.min(ang, math.radians(SystemAPI.Time.DeltaTime * agent.ValueRO.TurnSpeed));
-                        agentTransform.ValueRW.Rotation = math.slerp(agentTransform.ValueRW.Rotation, destRot, angStep / ang);
-                    }
-                }
+                
             }
 
             // =============================================

@@ -1,19 +1,24 @@
 ﻿
-Microsoft Visual Studio Solution File, Format Version 11.00
-# Visual Studio 2010
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{75403c45-be7d-2ce2-e1a6-70808d7460b0}"
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{453C4075-7DBE-E22C-E1A6-70808D7460B0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{87d2cc44-15bc-7213-5770-4f24be7b86a8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{44CCD287-BC15-1372-5770-4F24BE7B86A8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{75403c45-be7d-2ce2-e1a6-70808d7460b0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{75403c45-be7d-2ce2-e1a6-70808d7460b0}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{87d2cc44-15bc-7213-5770-4f24be7b86a8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{87d2cc44-15bc-7213-5770-4f24be7b86a8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{453C4075-7DBE-E22C-E1A6-70808D7460B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{453C4075-7DBE-E22C-E1A6-70808D7460B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{453C4075-7DBE-E22C-E1A6-70808D7460B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{453C4075-7DBE-E22C-E1A6-70808D7460B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{44CCD287-BC15-1372-5770-4F24BE7B86A8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44CCD287-BC15-1372-5770-4F24BE7B86A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44CCD287-BC15-1372-5770-4F24BE7B86A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44CCD287-BC15-1372-5770-4F24BE7B86A8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

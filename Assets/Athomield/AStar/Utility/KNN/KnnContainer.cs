@@ -1,27 +1,3 @@
-//MIT License
-//
-//Copyright(c) 2018 Vili Volčini / viliwonka
-//
-//Permission is hereby granted, free of charge, to any person obtaining a copy
-//of this software and associated documentation files (the "Software"), to deal
-//in the Software without restriction, including without limitation the rights
-//to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-//copies of the Software, and to permit persons to whom the Software is
-//furnished to do so, subject to the following conditions:
-//
-//The above copyright notice and this permission notice shall be included in all
-//copies or substantial portions of the Software.
-//
-//THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-//IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-//FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-//AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-//LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-//OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-//SOFTWARE.
-//
-// Modifed 2019 Arthur Brussee
-// Modified 2025 Ahmed Touil / Athomield
 
 using System;
 using KNN.Internal;
@@ -313,14 +289,25 @@ namespace KNN {
 				// 注意：此处变量名 posNodeIndex/negNodeIndex 与下面的入队顺序需注意
 				// negNodeIndex 对应分割后较小侧（负侧），posNodeIndex 对应较大侧（正侧）
 				if (m_nodes[negNodeIndex].Count > c_maxPointsPerLeafNode) {
-					m_buildQueue.Enqueue(posNodeIndex);
+					m_buildQueue.Enqueue(negNodeIndex);
 				}
 
 				if (m_nodes[posNodeIndex].Count > c_maxPointsPerLeafNode) {
-					m_buildQueue.Enqueue(negNodeIndex);
+					m_buildQueue.Enqueue(posNodeIndex);
 				}
 			}
 		}
+
+		/// <summary>
+		/// 内部节点列表的只读访问接口，供编辑器可视化工具遍历 KD 树结构。
+		/// 必须在 Rebuild 完成后访问，否则列表为空。
+		/// </summary>
+		public NativeList<KdNode> InternalNodes => m_nodes;
+
+		/// <summary>
+		/// 根节点在节点列表中的索引。未调用 Rebuild 时为 -1。
+		/// </summary>
+		public int RootIndex => m_rootNodeIndex[0];
 
 		/// <summary>
 		/// 释放所有非托管资源（NativeArray、NativeList、NativeQueue）。

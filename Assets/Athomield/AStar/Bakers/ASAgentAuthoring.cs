@@ -20,29 +20,29 @@ namespace Athomield.AStar
         /// <summary>代理高度（代理 Y 轴中心 = Height/2）</summary>
         public float Height;
 
-        [Tooltip("Rotation speed of the agent")]
+        [Tooltip("代理的转向速度（度/秒）")]
         /// <summary>转向速度（度/秒）</summary>
         public float TurnSpeed;
 
-        [Tooltip("Suffecient distance from target to stop")]
+        [Tooltip("代理到达最终目的地所需的最小距离，小于此值视为已到达")]
         /// <summary>停止距离：与最终目的地的距离小于此值时视为到达</summary>
         public float StoppingDistance;
 
-        [Tooltip("Min distance for next target point to count as reached. Setting this to a negative value will keep it at Grid.NodeSize")]
+        [Tooltip("切换到下一个路径点所需的最小距离。设为负值时自动使用 Grid.NodeSize")]
         /// <summary>
         /// 路径中间点切换距离阈值。
         /// 负值 = 自动使用 Grid.NodeSize
         /// </summary>
         public float NextTargetTouchDistance;
 
-        [Tooltip("Activate avoidance for this agent. If deactivated, will not avoid and will not be avoided")]
+        [Tooltip("是否启用 RVO 避障。关闭后该代理既不会主动避让其他代理，也不会被其他代理避让")]
         /// <summary>
         /// 是否启用 RVO 避障。
         /// true = 添加 ASAvoidanceAgent 和 ASAgentNeighboursBufferComponent 组件
         /// </summary>
         public bool ActivateAvoidance;
 
-        [Tooltip("Other agents will not avoid this when it's desination has been reached")]
+        [Tooltip("到达目的地后，其他代理不再绕避本代理（减少静止状态的避障计算开销）")]
         /// <summary>到达目的地后其他代理不再绕避本代理（优化停止状态的性能）</summary>
         public bool IgnoreAvoidanceWhenDestReached;
 

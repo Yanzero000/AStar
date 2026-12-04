@@ -80,7 +80,7 @@ namespace Athomield.AStar
                             // 只对"未访问 + 可通行"的节点启动新的 BFS（发现新岛屿）
                             if (!visited[index] && nodes[index].Node.IsAccessible)
                             {
-                                CheckIslandDFS(x, y, nodeXCount, nodeYCount, d, nodes, nodesIDs, visited, currentIslandID);
+                                CheckIslandBFS(x, y, nodeXCount, nodeYCount, d, nodes, nodesIDs, visited, currentIslandID);
                                 currentIslandID++; // 每个连通区域分配唯一 ID
                             }
                         }
@@ -99,7 +99,7 @@ namespace Athomield.AStar
         /// - 不可通行节点也赋予当前 IslandID（用于边界标记），但不继续扩展
         /// - 4 方向扩展（上下左右），不考虑对角连通性
         /// </summary>
-        private void CheckIslandDFS(int _x, int _y, int _nodeXCount, int _nodeYCount, int _d,
+        private void CheckIslandBFS(int _x, int _y, int _nodeXCount, int _nodeYCount, int _d,
             DynamicBuffer<ASGridNodesBufferComponent> _nodes,
             DynamicBuffer<ASNodeIslandIDBufferComponent> _nodesIDs,
             NativeArray<bool> _visited, int _currentIslandID)

@@ -64,8 +64,8 @@ namespace Athomield.AStar.Demos
             NativeArray<int> distances = new NativeArray<int>(2, Allocator.Temp);
             NativeArray<int> numbers = new NativeArray<int>(2, Allocator.Temp);
 
-            distances[0] = 10;  numbers[0] = 20;
-            distances[1] = 11;  numbers[1] = 20;
+            distances[0] = 10;  numbers[0] = 100;
+            distances[1] = 11;  numbers[1] = 100;
 
             for (int j = 0; j < distances.Length; j++)
             {
